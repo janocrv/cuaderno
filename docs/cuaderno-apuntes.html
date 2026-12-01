@@ -9,6 +9,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#edf3f0">
 <script src="web.js"></script>
+<script>window.CUADERNO_BUZON="https://cuaderno-buzon.janodrivebox.workers.dev";</script>
+<script src="trabajos-web.js"></script>
 <link rel="icon" type="image/png" href="cuaderno-uv.png">
 <style>
 :root{
@@ -3368,7 +3370,7 @@ if (IN_APP) { document.documentElement.classList.add('in-app'); if (/Mac/i.test(
   }
   async function getFile(id) {
     let b = await idb.get(id).catch(() => null);
-    if (!b && SERVED && sharedWork) {   // adjunto de un trabajo en grupo: está cifrado en la carpeta compartida
+    if (!b && (SERVED || window.CUADERNO_WEB) && sharedWork) {   // adjunto de un trabajo en grupo: está cifrado en la carpeta compartida
       try { const r = await fetch('/api/trabajos/archivo?id=' + encodeURIComponent(sharedWork.id) + '&fid=' + encodeURIComponent(id)); if (r.ok) { b = await r.blob(); await idb.put(id, b); } } catch (e) {}
     }
     if (!b && SERVED) {
@@ -7947,6 +7949,9 @@ Gracias.` },
   // Historial (17-11-2026): cada versión con un resumen corto y comprensible, en castellano y en catalán.
   // Al publicar una versión nueva: añadir arriba su entrada (v, fecha, frase y 3-5 puntos con icono).
   const HISTORY = [
+    { v: '6.1.1', d: '01-12-2026', es: 'Trabajos en grupo también desde el iPad.', ca: 'Treballs en grup també des de l’iPad.', items: [
+      ['👥', 'Trabajos en grupo en el iPad', 'quien use Cuaderno en el iPad puede crear trabajos o unirse con el código («Invitar»), escribir y enviar con «Actualizar», igual que en Mac y PC. Todo va cifrado por el mismo buzón.', 'Treballs en grup a l’iPad', 'qui use Cuaderno a l’iPad pot crear treballs o unir-se amb el codi («Convidar»), escriure i enviar amb «Actualitzar», igual que en Mac i PC. Tot va xifrat per la mateixa bústia.'],
+    ] },
     { v: '6.1.0', d: '01-12-2026', es: '¡Felices fiestas! Cuaderno se viste de Navidad y llega al iPad.', ca: 'Bones festes! Cuaderno es vesteix de Nadal i arriba a l’iPad.', items: [
       ['🎄', 'Decoración de Navidad', 'del 1 de diciembre al 6 de enero: luces de colores arriba, nieve suave al fondo, gorro en tu foto y un saludo de fiestas en «Tu espacio». Se puede apagar en Apariencia.', 'Decoració de Nadal', 'de l’1 de desembre al 6 de gener: llums de colors a dalt, neu suau al fons, barret a la teua foto i una salutació de festes a «El teu espai». Es pot apagar en Aparença.'],
       ['📱', 'Cuaderno para iPad', 'en janocrv.github.io/cuaderno: se instala desde Safari (Compartir → Añadir a pantalla de inicio), funciona sin internet y avisa de las versiones nuevas como en Mac y PC. Los apuntes se guardan en el iPad.', 'Cuaderno per a iPad', 'a janocrv.github.io/cuaderno: s’instal·la des de Safari (Compartir → Afegir a la pantalla d’inici), funciona sense internet i avisa de les versions noves com en Mac i PC. Els apunts es guarden a l’iPad.'],
@@ -8683,7 +8688,7 @@ Gracias.` },
   // Panel «En grupo»: tarjetas de los trabajos (los de la asignatura elegida, o todos). Crear / unirse abren su ventanita.
   const subjectOptions = sel => '<option value="">Sin asignatura</option>' + orderedSubjects().filter(x => !x.archived).map(x => `<option value="${esc(x.id)}"${x.id === sel ? ' selected' : ''}>${esc(x.short)} · ${esc(x.name)}</option>`).join('');
   function openTeamDlg(mode = 'new') {
-    if (!IN_APP) { toast('Los trabajos en grupo solo funcionan en la app de escritorio'); return; }
+    if (!IN_APP && !WEB_ED) { toast('Los trabajos en grupo solo funcionan en la app de escritorio'); return; }
     const d = $('#teamDlg'), cur = allSubjects() ? '' : subj().id;
     d.dataset.mode = mode; d.querySelectorAll('.g-subject').forEach(sel => sel.innerHTML = subjectOptions(cur || state.active));
     $('#teamCreate').reset(); $('#teamJoin').reset(); d.querySelectorAll('.g-subject').forEach(sel => sel.value = cur || state.active);
@@ -8692,7 +8697,7 @@ Gracias.` },
   let groupsSeq = 0;
   async function renderGroups() {
     const grid = $('#gGrid'), seq = ++groupsSeq, inSubject = !allSubjects(), s = subj();
-    if (!IN_APP) { grid.innerHTML = '<div class="g-empty">Los trabajos en grupo solo funcionan en la app de escritorio.</div>'; return; }
+    if (!IN_APP && !WEB_ED) { grid.innerHTML = '<div class="g-empty">Los trabajos en grupo solo funcionan en la app de escritorio.</div>'; return; }
     if (!grid.children.length) grid.innerHTML = '<div class="g-empty">Cargando…</div>';
     let trabajos = [];
     try { trabajos = (await teamApi('/api/trabajos')).trabajos; } catch (e) { if (seq === groupsSeq) grid.innerHTML = '<div class="g-empty"></div>', grid.firstChild.textContent = e.message; return; }
