@@ -1502,6 +1502,21 @@ body.team-open .top .title,body.team-open #globalSubjectFilter{visibility:hidden
 html.rail-resizing,html.rail-resizing *{cursor:col-resize!important;user-select:none!important}
 /* con la barra ancha, la cabecera ya no saca de la ventana la ⚙ y el ⋯: las pestañas encogen (y se desplazan) antes */
 @media(min-width:1101px){.top{grid-template-columns:minmax(0,1fr) minmax(0,max-content) minmax(max-content,1fr)}}
+/* Navidad (1 dic – 6 ene; se apaga en Apariencia): guirnalda de luces, nieve detrás de los paneles y gorro en la foto */
+html.xmas .app{isolation:isolate}
+.xmas-snow{position:fixed;inset:0;z-index:-1;pointer-events:none;width:100%;height:100%}
+.xmas-garland{position:fixed;top:0;left:0;right:0;height:22px;z-index:40;pointer-events:none;overflow:hidden}
+.xmas-garland svg{display:block;width:100%;height:22px}
+.xmas-garland .wire{fill:none;stroke:color-mix(in srgb,var(--ink) 35%,transparent);stroke-width:1.2}
+.xmas-garland .bulb{animation:xmasTwinkle 2.4s ease-in-out infinite}
+.xmas-garland .bulb:nth-child(3n){animation-delay:.8s}.xmas-garland .bulb:nth-child(3n+1){animation-delay:1.6s}
+@keyframes xmasTwinkle{0%,100%{opacity:1;filter:drop-shadow(0 0 3px currentColor)}50%{opacity:.45;filter:none}}
+html.xmas .rail-av{overflow:visible}
+html.xmas .rail-av::before{content:"";position:absolute;width:30px;height:24px;top:-15px;right:-9px;z-index:3;pointer-events:none;transform:rotate(18deg);
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 24'%3E%3Cpath d='M3 19C5 9 12 3 21 4c3 .4 5 3 4 7l-3-2c-1 4-1 7 0 10z' fill='%23d23a4a'/%3E%3Cpath d='M3 19C5 9 12 3 21 4' fill='none' stroke='%23a8202f' stroke-width='1' opacity='.5'/%3E%3Crect x='1' y='17' width='23' height='6' rx='3' fill='%23fff'/%3E%3Ccircle cx='25' cy='12' r='3.4' fill='%23fff'/%3E%3C/svg%3E") center/contain no-repeat;filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.25))}
+.xmas-greet{display:inline-flex;align-items:center;gap:6px;margin-top:6px;padding:3px 11px;border-radius:999px;font-size:.82rem;font-weight:600;color:#9b2335;background:color-mix(in srgb,#d23a4a 12%,transparent)}
+html[data-theme=dark] .xmas-greet,html.dark .xmas-greet{color:#ffb3bd}
+@media (prefers-reduced-motion:reduce){.xmas-garland .bulb{animation:none}.xmas-snow{display:none}}
 /* ventanas medianas (iPad en vertical): los botones de la derecha caben enteros; las pestañas se deslizan si no caben */
 @media(min-width:641px) and (max-width:1100px){.top{grid-template-columns:minmax(210px,1fr) minmax(0,1.8fr) minmax(max-content,1fr)}}
 :root:not([data-wallpaper="true"]) .app{background:
@@ -2251,6 +2266,7 @@ html.rail-resizing,html.rail-resizing *{cursor:col-resize!important;user-select:
   </div>
   <fieldset class="appearance-subgroup"><legend>Fondo y paneles</legend><img class="wall-preview" id="wallPreview" alt="Fondo elegido" hidden><div class="prof-btns"><button class="btn" id="wallPick">Elegir imagen…</button><button class="btn" id="wallRemove">Quitar imagen</button></div><input type="file" id="wallFile" accept="image/*" hidden>
     <label class="f">Opacidad de los paneles<span class="glass-range"><input type="range" id="panelOpacity" min="45" max="100" step="1"><output id="panelOpacityValue"></output></span></label>
+    <label class="chk"><input type="checkbox" id="xmasOn"> Decoración de Navidad (del 1 de diciembre al 6 de enero)</label>
   </fieldset>
   <div class="d-actions"><button class="btn" id="appearanceReset">Restablecer</button><button class="btn primary" id="appearanceClose">Listo</button></div>
 </div></dialog>
@@ -2946,6 +2962,9 @@ if (IN_APP) { document.documentElement.classList.add('in-app'); if (/Mac/i.test(
     "Ver la carpeta en el Finder": "Mostra la carpeta al Finder", "Ver la carpeta en el Explorador": "Mostra la carpeta a l'Explorador",
     "Guardar los datos en otra carpeta": "Guarda les dades en una altra carpeta", "Volver a guardar los datos en este ordenador": "Torna a guardar les dades en aquest ordinador",
     "Tienes la última versión": "Tens l'última versió", "Versión instalada": "Versió instal·lada", "Buscar actualizaciones": "Cerca actualitzacions",
+    "Decoración de Navidad (del 1 de diciembre al 6 de enero)": "Decoració de Nadal (de l'1 de desembre al 6 de gener)", "¡Felices fiestas!": "Bones festes!",
+    "¡Feliz Navidad!": "Bon Nadal!", "¡Feliz año nuevo!": "Feliç any nou!", "¡Feliz día de Reyes!": "Feliç dia de Reis!", "Ánimo con los últimos trabajos del trimestre": "Ànim amb els últims treballs del trimestre",
+    "Descansa, que te lo has ganado": "Descansa, que t'ho has guanyat", "Que el nuevo año venga con buenas notas": "Que l'any nou vinga amb bones notes",
     "Buscando actualizaciones…": "Cercant actualitzacions…", "Esta copia no tiene las actualizaciones activadas": "Aquesta còpia no té les actualitzacions activades",
     "Descargando…": "Baixant…", "La actualización ya está en marcha": "L'actualització ja està en marxa", "Reintentar": "Torna-ho a provar", "Comprobando…": "Comprovant…", "Comprobando con la UV…": "Comprovant amb la UV…",
     "El Cuaderno se cerrará y se volverá a abrir solo en unos segundos. Tus datos no se tocan.": "El Cuaderno es tancarà i es tornarà a obrir sol en uns segons. Les teues dades no es toquen.",
@@ -7928,6 +7947,11 @@ Gracias.` },
   // Historial (17-11-2026): cada versión con un resumen corto y comprensible, en castellano y en catalán.
   // Al publicar una versión nueva: añadir arriba su entrada (v, fecha, frase y 3-5 puntos con icono).
   const HISTORY = [
+    { v: '6.1.0', d: '01-12-2026', es: '¡Felices fiestas! Cuaderno se viste de Navidad y llega al iPad.', ca: 'Bones festes! Cuaderno es vesteix de Nadal i arriba a l’iPad.', items: [
+      ['🎄', 'Decoración de Navidad', 'del 1 de diciembre al 6 de enero: luces de colores arriba, nieve suave al fondo, gorro en tu foto y un saludo de fiestas en «Tu espacio». Se puede apagar en Apariencia.', 'Decoració de Nadal', 'de l’1 de desembre al 6 de gener: llums de colors a dalt, neu suau al fons, barret a la teua foto i una salutació de festes a «El teu espai». Es pot apagar en Aparença.'],
+      ['📱', 'Cuaderno para iPad', 'en janocrv.github.io/cuaderno: se instala desde Safari (Compartir → Añadir a pantalla de inicio), funciona sin internet y avisa de las versiones nuevas como en Mac y PC. Los apuntes se guardan en el iPad.', 'Cuaderno per a iPad', 'a janocrv.github.io/cuaderno: s’instal·la des de Safari (Compartir → Afegir a la pantalla d’inici), funciona sense internet i avisa de les versions noves com en Mac i PC. Els apunts es guarden a l’iPad.'],
+      ['↔️', 'Barra superior en ventanas estrechas', 'los botones de la derecha ya no se salen de la pantalla.', 'Barra superior en finestres estretes', 'els botons de la dreta ja no isquen de la pantalla.'],
+    ] },
     { v: '6.0.1', d: '01-12-2026', es: 'Un botón para cambiar mayúsculas y minúsculas.', ca: 'Un botó per a canviar majúscules i minúscules.', items: [
       ['🔠', 'Botón «Aa» en el editor', 'selecciona texto y pulsa «Aa» (o Mayús+F3): si hay alguna minúscula lo pasa todo a MAYÚSCULAS; si ya estaba en mayúsculas, a minúsculas. Conserva negritas, colores y tildes, y se deshace con Ctrl+Z.', 'Botó «Aa» en l’editor', 'selecciona text i prem «Aa» (o Maj+F3): si hi ha alguna minúscula ho passa tot a MAJÚSCULES; si ja estava en majúscules, a minúscules. Conserva negretes, colors i accents, i es desfà amb Ctrl+Z.'],
     ] },
@@ -8407,6 +8431,75 @@ Gracias.` },
   function openAppearance() { renderAppearance(); renderBgControls(); $('#appearanceDlg').showModal(); $('#appearanceDlg').scrollTop = 0; }
   $('#appearanceOpen').onclick = openAppearance; $('#homeCustomize').onclick = openAppearance;
   $('#appearanceClose').onclick = () => $('#appearanceDlg').close();
+  /* ---------- Navidad: del 1 de diciembre al 6 de enero (se puede apagar en Apariencia) ---------- */
+  const xmas = (() => {
+    let snow = null, raf = 0, flakes = [], garland = null, greet = null;
+    const season = (d = new Date()) => d.getMonth() === 11 || (d.getMonth() === 0 && d.getDate() <= 6);
+    const message = (d = new Date()) => {
+      const m = d.getMonth(), day = d.getDate();
+      if (m === 11 && (day === 24 || day === 25)) return ['🎄', '¡Feliz Navidad!', 'Descansa, que te lo has ganado'];
+      if ((m === 11 && day === 31) || (m === 0 && day === 1)) return ['🥂', '¡Feliz año nuevo!', 'Que el nuevo año venga con buenas notas'];
+      if (m === 0 && (day === 5 || day === 6)) return ['👑', '¡Feliz día de Reyes!', 'Que el nuevo año venga con buenas notas'];
+      return ['🎄', '¡Felices fiestas!', m === 11 && day < 22 ? 'Ánimo con los últimos trabajos del trimestre' : 'Descansa, que te lo has ganado'];
+    };
+    const enabled = () => !state.settings?.xmasOff && (season() || localStorage.getItem('cuaderno-navidad') === '1');
+    function buildGarland() {
+      const w = 1600, n = 34, colors = ['#e2384d', '#f2b632', '#2f9e5b', '#3d7fe0', '#f06aa7'];
+      let wire = 'M0 4', bulbs = '';
+      for (let i = 0; i < n; i++) { const x0 = i * w / n, x1 = (i + 1) * w / n, mx = (x0 + x1) / 2; wire += ` Q${mx} 13 ${x1} 4`; const c = colors[i % colors.length];
+        bulbs += `<g class="bulb" style="color:${c}"><rect x="${mx - 1.6}" y="7.4" width="3.2" height="3" rx=".6" fill="#6b6f76"/><ellipse cx="${mx}" cy="14.4" rx="3.6" ry="5" fill="${c}"/></g>`; }
+      const el = document.createElement('div'); el.className = 'xmas-garland'; el.setAttribute('aria-hidden', 'true');
+      el.innerHTML = `<svg viewBox="0 0 ${w} 22" preserveAspectRatio="none"><path class="wire" d="${wire}"/>${bulbs}</svg>`;
+      return el;
+    }
+    function startSnow() {
+      if (matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+      snow = document.createElement('canvas'); snow.className = 'xmas-snow'; snow.setAttribute('aria-hidden', 'true');
+      $('.app').prepend(snow);
+      const ctx = snow.getContext('2d');
+      const size = () => { const r = devicePixelRatio || 1; snow.width = innerWidth * r; snow.height = innerHeight * r; ctx.setTransform(r, 0, 0, r, 0, 0); };
+      size(); addEventListener('resize', size);
+      flakes = Array.from({ length: 70 }, () => ({ x: Math.random() * innerWidth, y: Math.random() * innerHeight, r: .8 + Math.random() * 2.2, s: .25 + Math.random() * .6, p: Math.random() * 6.28 }));
+      let last = 0;
+      const tick = t => {
+        raf = requestAnimationFrame(tick);
+        if (document.hidden || t - last < 33) return; last = t;   // ~30 fps y nada con la ventana oculta
+        const dark = document.documentElement.dataset.theme === 'dark';
+        ctx.clearRect(0, 0, innerWidth, innerHeight); ctx.fillStyle = dark ? 'rgba(255,255,255,.75)' : 'rgba(255,255,255,.95)';
+        ctx.shadowColor = dark ? 'transparent' : 'rgba(80,110,150,.35)'; ctx.shadowBlur = dark ? 0 : 2;
+        for (const f of flakes) {
+          f.y += f.s; f.p += .012; f.x += Math.sin(f.p) * .35;
+          if (f.y > innerHeight + 4) { f.y = -4; f.x = Math.random() * innerWidth; }
+          ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 6.283); ctx.fill();
+        }
+      };
+      raf = requestAnimationFrame(tick);
+    }
+    function paintGreeting() {
+      const head = $('#homeGreeting')?.parentElement; if (!head) return;
+      if (!greet) { greet = document.createElement('div'); greet.className = 'xmas-greet'; }
+      const [icon, title, sub] = message();
+      greet.innerHTML = `<span aria-hidden="true">${icon}</span><span>${title}</span><span style="font-weight:500;opacity:.85">· ${sub}</span>`;
+      if (greet.parentElement !== head) head.append(greet);
+    }
+    function apply() {
+      const on = enabled();
+      document.documentElement.classList.toggle('xmas', on);
+      if (on) {
+        if (!garland) { garland = buildGarland(); document.body.append(garland); }
+        if (!snow) startSnow();
+        paintGreeting();
+      } else {
+        garland?.remove(); garland = null; greet?.remove();
+        if (snow) { cancelAnimationFrame(raf); snow.remove(); snow = null; }
+      }
+      const box = $('#xmasOn'); if (box) box.checked = !state.settings?.xmasOff;
+    }
+    $('#xmasOn').onchange = e => { state.settings.xmasOff = !e.target.checked; save(); apply(); };
+    setInterval(apply, 60 * 60000);   // empieza/acaba sola aunque la app siga abierta
+    return { apply, season, message };
+  })();
+  xmas.apply();
   if($('#showMascot'))$('#showMascot').onchange=e=>{state.settings.mascotOff=!e.target.checked;applyAppearance();if(state.settings.mascotOff)closeHelp();save();};if($('#showMascotTips'))$('#showMascotTips').onchange=e=>{state.settings.mascotTipsOff=!e.target.checked;applyAppearance();save();};
   for (const [id,key] of [['dayPalette','day'],['nightPalette','night'],['dayAccent','dayAccent'],['nightAccent','nightAccent'],['panelOpacity','opacity']]) $('#'+id).addEventListener('input', e => { state.settings.appearance ||= {}; state.settings.appearance[key] = e.target.value; applyAppearance(); $('#panelOpacityValue').textContent = $('#panelOpacity').value+' %'; save(); });
   $('#wallPick').onclick = () => $('#wallFile').click();
