@@ -1,0 +1,6 @@
+const CACHE='cuaderno-web-8dd846e67688',ASSETS=["./avisos.mp3", "./aviso.mp3", "./esquemas.html", "./manifest.webmanifest", "./cuaderno-apuntes.html", "./index.html", "./correo-analisis.js", "./web.js", "./cuaderno.png", "./aula-virtual.js", "./cuaderno-uv.png", "./sonidos/campana.wav", "./sonidos/orbita.wav", "./sonidos/pulso.wav", "./sonidos/gota.wav", "./sonidos/destello.wav", "./sonidos/bamb-iphone.mp3", "./sonidos/cristal.wav", "./sonidos/brisa.wav", "./sonidos/aurora.wav", "./sonidos/marimba.wav"];
+self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS.map(u=>new Request(u,{cache:'reload'}))))));
+self.addEventListener('message',event=>{if(event.data==='activar')self.skipWaiting();});
+self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith('cuaderno-web-')&&key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));
+self.addEventListener('fetch',event=>{const url=new URL(event.request.url);if(event.request.method!=='GET'||url.origin!==self.location.origin||url.pathname.includes('/api/')||url.pathname.endsWith('/version.json'))return;
+  event.respondWith(caches.open(CACHE).then(async cache=>(await cache.match(event.request,{ignoreSearch:true}))||fetch(event.request)));});

@@ -1,0 +1,1 @@
+{"v": "6.0.1", "notes": "Botón «Aa» en el editor: selecciona texto y pulsa «Aa» (o Mayús+F3). Si hay alguna minúscula, lo pasa todo a MAYÚSCULAS; si ya estaba en mayúsculas, a minúsculas. Conserva negritas, colores y tildes, y se deshace con Ctrl+Z."}
